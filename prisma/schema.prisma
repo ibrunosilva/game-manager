@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String
+  email    String  @unique
+  password String
+  contas   Conta[]
+}
+
+model Conta {
+  id     Int    @id @default(autoincrement())
+  nome   String
+  email  String
+  senha  String
+  userId Int
+  user   User   @relation(fields: [userId], references: [id])
+  jogos  Jogo[]
+}
+
+model Jogo {
+  id      Int     @id @default(autoincrement())
+  nome    String
+  tempo   Int
+  jogado  Boolean @default(false)
+  contaId Int
+  conta   Conta   @relation(fields: [contaId], references: [id])
+}
+
